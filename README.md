@@ -14,6 +14,7 @@
 
 ### 1. seo-geo-social-Ai-manager —— 海外社媒 GEO SEO AI 管理：AI 驱动浏览器做社媒矩阵 + SEO 外链 + GEO 实体闭环（源码可见引流版）
 
+- **公开仓库**：https://github.com/factoryforxps/seo-geo-social-Ai-manager
 - **本地目录**：`seo-geo-social-Ai-manager/`
 - **定位**：源码可见（source-available）引流版——规则骨架 + 1 个完整示例 + 中英双语文档；禁止商用转售/二次打包/再分发，用于攒 Star、被搜到、导流。
 - **用途**：自备三样东西——① Gmail 账号、② Ego Lite 浏览器、③ 目标客户品牌/公司网站信息；AI 按 40 平台清单做发现与资格评估、分批注册/完善海外社媒与外链 profile，统一 NAP，生成 `sameAs` 补丁建议，沉淀实体闭环，并产出状态追踪表与后续待办清单，提醒客户补齐剩余 GEO/SEO 注册。

@@ -23,7 +23,7 @@ Stop and ask the user for anything missing. Do **not** guess or invent fields.
 |---|---|---|
 | Ego Lite browser | Browser the AI can drive | Must be installed and reachable; confirm it can open pages before starting. |
 | Gmail account | One Google/Gmail account used to register platforms | Credentials stay in the browser/manager; never write the password into files, logs, or messages. |
-| Brand info pack | Name, website, public email, WhatsApp phone, core keywords, bio, avatar/logo | Empty fields stay empty in the output; mark them "to fill later". |
+| Brand info pack | Name, website, public email, WhatsApp phone, core keywords, bio, avatar/logo | Empty fields stay empty in the output; mark them "to fill later". Fill `templates/brand-info-pack.md`. |
 | Platform list | The 40-platform checklist in `references/platforms.md` | Execute by tier, highest value first. |
 
 If a field (website, phone, etc.) is not provided, leave it blank in the profile and in the tracker — do not fill a placeholder.
@@ -42,7 +42,7 @@ After registration, collect every public profile URL into the tracker and feed t
 ## 4. Execution workflow
 
 ### Step 0 — Collect the brand pack
-Ask for / confirm: brand name, website, public email, WhatsApp, keywords, short bio, avatar file. Write them into a local working note (not a public repo).
+Fill `templates/brand-info-pack.md`: brand name, website, public email, WhatsApp, keywords, short bio, avatar file. Write them into a local working note (not a public repo).
 
 ### Step 1 — Browser readiness
 Launch Ego Lite, confirm it loads and can reach a site. Keep one browser session per run; do not open duplicate sign-up tabs.
@@ -93,5 +93,6 @@ For each platform:
 ## 8. Files
 
 - `references/platforms.md` — 40-platform checklist by tier with entry URL, value, priority.
+- `templates/brand-info-pack.md` — brand NAP, keywords, assets, and account checklist to fill before running.
 - `templates/sameas-jsonld.md` — Organization JSON-LD with `sameAs` array to fill.
 - `templates/profile-tracker.csv` — tracker skeleton for results.

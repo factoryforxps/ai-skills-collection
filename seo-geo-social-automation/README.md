@@ -6,7 +6,7 @@ Drive the **Ego Lite browser** to register and complete overseas social media an
 
 1. **Ego Lite browser** installed and reachable by the AI.
 2. **One Gmail account** used to sign up across platforms (credentials stay in the browser/manager, never written to files).
-3. **Brand info pack**: name, official website, public email, WhatsApp number, core keywords, short bio, avatar/logo. Missing fields stay blank — nothing is invented.
+3. **Brand info pack** (fill `templates/brand-info-pack.md`): name, official website, public email, WhatsApp number, core keywords, short bio, avatar/logo. Missing fields stay blank — nothing is invented.
 
 ## What the Skill does
 
@@ -24,6 +24,7 @@ seo-geo-social-automation/
 ├── references/
 │   └── platforms.md               # 40-platform checklist by tier
 └── templates/
+    ├── brand-info-pack.md         # Brand NAP, keywords, assets, account checklist
     ├── sameas-jsonld.md          # Organization JSON-LD with sameAs array
     └── profile-tracker.csv       # Result tracker skeleton
 ```

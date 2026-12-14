@@ -22,7 +22,7 @@ tier,platform,platform_id,entry_url,public_profile_url,account_email,account_typ
 3,Slideshare,slideshare,https://slideshare.net,,,,company,limited,, , , , ,pending, ,no, , ,
 3,Scribd,scribd,https://scribd.com,,,,account,limited,, , , , ,pending, ,no, , ,
 3,Medium,medium,https://medium.com,,,,account,limited,, , , , ,pending, ,no, , ,
-3,Blogger,b blogger,https://blogger.com,,,,account,limited,, , , , ,pending, ,no, , ,
+3,Blogger,blogger,https://blogger.com,,,,account,limited,, , , , ,pending, ,no, , ,
 3,Tumblr,tumblr,https://tumblr.com,,,,account,limited,, , , , ,pending, ,no, , ,
 3,WordPress.com,wordpress,https://wordpress.com,,,,blog,limited,, , , , ,pending, ,no, , ,
 3,Flipboard,flipboard,https://flipboard.com,,,,account,limited,, , , , ,pending, ,no, , ,

@@ -6,10 +6,22 @@
 
 ## 目录分类
 
-- [一、省 Token / 精简代码](#一省-token--精简代码)
-- [二、待补充](#二待补充)
+- [一、自制可交付 Skill](#一自制可交付-skill)
+- [二、省 Token / 精简代码](#二省-token--精简代码)
+- [三、待补充](#三待补充)
 
-## 一、省 Token / 精简代码
+## 一、自制可交付 Skill
+
+### 1. seo-geo-social-automation —— AI 驱动浏览器做社媒矩阵 + SEO 外链 + GEO 实体闭环
+
+- **本地目录**：`seo-geo-social-automation/`
+- **用途**：自备 Gmail 账号 + Ego Lite 浏览器 + 品牌信息包，AI 即可按 40 平台清单分批注册/完善海外社媒与外链 profile，统一 NAP，生成 `sameAs` JSON-LD，沉淀实体闭环并产出注册追踪表。
+- **前置条件**：Ego Lite 可被调用；Gmail 账号已就绪；品牌名称/官网/展示邮箱/WhatsApp/关键词/简介/头像齐备，缺项留空不编造。
+- **能力模块**：SEO 外链注册、GEO 实体一致性（NAP + sameAs）、海外社媒矩阵互链。
+- **合规边界**：遵守平台条款，不批量垃圾注册、不刷量；不绕过验证码/验证；社区平台先价值输出再留链；密码与私密数据不进共享文件；发布前人工复核。
+- **文件**：`SKILL.md`（行为规则）、`references/platforms.md`（40 平台清单）、`templates/sameas-jsonld.md`、`templates/profile-tracker.csv`、`README.md`、`LICENSE`。
+
+## 二、省 Token / 精简代码
 
 ### 1. Ponytail —— 让 AI 写最少代码，省输出 Token
 
@@ -45,7 +57,7 @@
   ```
 - **判断是否生效**：diff 里无关改动变少、因过度设计导致的重写变少、实现前先问澄清问题而不是出错后再改。
 
-## 二、待补充
+## 三、待补充
 
 > 后续发现新的 Skill，按上面条目格式追加：名称、仓库链接、用途、适用场景、安装/使用方式、备注。
 

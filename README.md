@@ -12,14 +12,14 @@
 
 ## 一、自制可交付 Skill
 
-### 1. seo-geo-social-automation —— AI 驱动浏览器做社媒矩阵 + SEO 外链 + GEO 实体闭环（开源引流版）
+### 1. seo-geo-social-Ai-manager —— 海外社媒 GEO SEO AI 管理：AI 驱动浏览器做社媒矩阵 + SEO 外链 + GEO 实体闭环（源码可见引流版）
 
-- **本地目录**：`seo-geo-social-automation/`
-- **定位**：开源免费引流版——规则骨架 + 1 个完整示例 + 中英双语文档；禁止商用转售/二次打包，用于攒 Star、被搜到、导流。
-- **用途**：自备三样东西——① Gmail 账号、② Ego Lite 浏览器、③ 目标客户品牌/公司网站信息；AI 按 40 平台清单分批注册/完善海外社媒与外链 profile，统一 NAP，生成 `sameAs` JSON-LD，沉淀实体闭环，并产出注册追踪表与后续待办清单，提醒客户补齐剩余 GEO/SEO 注册。
-- **前置条件**：Ego Lite 可被调用；Gmail 账号已就绪；品牌名称/官网/展示邮箱/WhatsApp/关键词/简介/头像齐备，缺项留空不编造。
-- **能力模块**：SEO 外链注册、GEO 实体一致性（NAP + sameAs）、海外社媒矩阵互链。
-- **合规边界**：遵守平台条款，不批量垃圾注册、不刷量；不绕过验证码/验证；社区平台先价值输出再留链；密码与私密数据不进共享文件；发布前人工复核。
+- **本地目录**：`seo-geo-social-Ai-manager/`
+- **定位**：源码可见（source-available）引流版——规则骨架 + 1 个完整示例 + 中英双语文档；禁止商用转售/二次打包/再分发，用于攒 Star、被搜到、导流。
+- **用途**：自备三样东西——① Gmail 账号、② Ego Lite 浏览器、③ 目标客户品牌/公司网站信息；AI 按 40 平台清单做发现与资格评估、分批注册/完善海外社媒与外链 profile，统一 NAP，生成 `sameAs` 补丁建议，沉淀实体闭环，并产出状态追踪表与后续待办清单，提醒客户补齐剩余 GEO/SEO 注册。
+- **前置条件**：Ego Lite 可被调用；Gmail 账号已就绪；品牌法定名/品牌名/官网/展示邮箱/WhatsApp/关键词/简介/头像齐备，缺项留空不编造。
+- **能力模块**：SEO 外链注册、GEO 实体一致性（NAP + sameAs）、海外社媒矩阵互链、资格评估与人工接管。
+- **合规边界**：遵守平台条款，不批量垃圾注册、不刷量；不绕过验证码/验证；社区平台先价值输出再留链；密码/验证码/OTP/Cookie 与私密数据不进共享文件；发布前人工复核。
 - **文件**：`SKILL.md`（英文行为规则）、`examples/example-brake-pad-brand.md`（完整示例）、`references/platforms.md`（40 平台清单）、`templates/brand-info-pack.md`、`templates/sameas-jsonld.md`、`templates/profile-tracker.csv`、`README.md`（中英双语）、`LICENSE`。
 
 ## 二、省 Token / 精简代码

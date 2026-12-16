@@ -8,7 +8,8 @@
 
 - [一、自制可交付 Skill](#一自制可交付-skill)
 - [二、省 Token / 精简代码](#二省-token--精简代码)
-- [三、待补充](#三待补充)
+- [三、AI 视频与动画生成](#三ai-视频与动画生成)
+- [四、待补充](#四待补充)
 
 ## 一、自制可交付 Skill
 
@@ -59,7 +60,34 @@
   ```
 - **判断是否生效**：diff 里无关改动变少、因过度设计导致的重写变少、实现前先问澄清问题而不是出错后再改。
 
-## 三、待补充
+## 三、AI 视频与动画生成
+
+### 1. HyperFrames —— 开源 AI 视频编辑器：写 HTML 合成动画并渲染 MP4，可被编码 Agent 调用
+
+- **仓库**：https://github.com/heygen-com/hyperframes
+- **官网**：https://hyperframes.studio ｜ **文档**：https://hyperframes.heygen.com/introduction
+- **官方定位**：HeyGen 出品的开源 AI 视频编辑器（Apache-2.0，TypeScript）。把 HTML / CSS / JavaScript 和可寻动画（GSAP、CSS、Lottie、Three.js、Anime.js、WAAPI 等）渲染成确定性 MP4；渲染器在 headless Chrome 逐帧抓取、FFmpeg 编码，同一输入得到同一输出。提供本地 CLI、编码 Agent 技能、浏览器/桌面 Studio、MCP 接入（beta）四条路径。
+- **用途（个人场景）**：配合 AI Agent 把文案拆成分镜、加动画字幕与转场，导出 MP4，支持横屏/竖屏，不用自己手写时间线代码；适合批量做产品讲解、宣传片、无字 explainer、motion graphics、字幕卡点、图表/地图动画。
+- **适用场景**：宣传短片、讲解动画、产品演示/发布视频、网站或文档转视频、Remotion 项目迁移；可接 Claude Code、Codex、Cursor、Gemini CLI 等编码 Agent，也可用浏览器/桌面 Studio 或 MCP（beta）。
+- **安装（Agent 技能，推荐）**：
+  ```bash
+  npx skills add heygen-com/hyperframes   # 在选择器里选 Core Skills
+  # 或无选择器（脚本/CI）：
+  npx hyperframes skills update
+  ```
+- **安装（CLI 手动）**：
+  ```bash
+  npx hyperframes init my-video
+  cd my-video
+  npx hyperframes preview    # 浏览器实时预览
+  npx hyperframes render     # 渲染 MP4
+  ```
+- **环境要求**：Node.js 22.19+、FFmpeg；本地渲染需 FFmpeg，也可 `npx hyperframes cloud render` 或部署 AWS Lambda 做分布式渲染。
+- **协议与额度**：Apache-2.0，无按次渲染费或商用门槛；Studio 免费档新账号送 20,000 credits，Pro（$25/月）提供更高阶视频/图片/语音/音乐模型与每月 25,000 credits。
+- **配套仓库**：社区技能 https://github.com/heygen-com/hyperframes-community-skills （社区维护，使用前先审）。
+- **备注**：官方编码 Agent 接入名单为 Claude Code / Codex / Cursor / Gemini CLI 等；口述中的"WorkBuddy"未出现在官方 README，实际以仓库文档为准。竖屏/横屏由合成里的 `data-width` / `data-height` 设定；核心技能为 `/hyperframes`、`/hyperframes-cli`、`/hyperframes-registry`、`/media-use`、`/reverse-any-video`、`/style-sampling`，`/figma`、`/slideshow`、`/remotion-to-hyperframes`、`/agent-wrapped` 按需安装。
+
+## 四、待补充
 
 > 后续发现新的 Skill，按上面条目格式追加：名称、仓库链接、用途、适用场景、安装/使用方式、备注。
 

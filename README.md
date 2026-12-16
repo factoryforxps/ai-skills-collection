@@ -8,8 +8,10 @@
 
 - [一、自制可交付 Skill](#一自制可交付-skill)
 - [二、省 Token / 精简代码](#二省-token--精简代码)
-- [三、AI 视频与动画生成](#三ai-视频与动画生成)
-- [四、待补充](#四待补充)
+- [三、AI 视频与动画生成（HyperFrames 家族）](#三ai-视频与动画生成hyperframes-家族)
+- [四、编程 Agent 工程与协作技能（Matt Pocock 集）](#四编程-agent-工程与协作技能matt-pocock-集)
+- [五、浏览器自动化 / 技能发现 / 前端设计 / 社媒自动化](#五浏览器自动化--技能发现--前端设计--社媒自动化)
+- [六、待补充](#六待补充)
 
 ## 一、自制可交付 Skill
 
@@ -60,7 +62,7 @@
   ```
 - **判断是否生效**：diff 里无关改动变少、因过度设计导致的重写变少、实现前先问澄清问题而不是出错后再改。
 
-## 三、AI 视频与动画生成
+## 三、AI 视频与动画生成（HyperFrames 家族）
 
 ### 1. HyperFrames —— 开源 AI 视频编辑器：写 HTML 合成动画并渲染 MP4，可被编码 Agent 调用
 
@@ -85,9 +87,146 @@
 - **环境要求**：Node.js 22.19+、FFmpeg；本地渲染需 FFmpeg，也可 `npx hyperframes cloud render` 或部署 AWS Lambda 做分布式渲染。
 - **协议与额度**：Apache-2.0，无按次渲染费或商用门槛；Studio 免费档新账号送 20,000 credits，Pro（$25/月）提供更高阶视频/图片/语音/音乐模型与每月 25,000 credits。
 - **配套仓库**：社区技能 https://github.com/heygen-com/hyperframes-community-skills （社区维护，使用前先审）。
-- **备注**：官方编码 Agent 接入名单为 Claude Code / Codex / Cursor / Gemini CLI 等；口述中的"WorkBuddy"未出现在官方 README，实际以仓库文档为准。竖屏/横屏由合成里的 `data-width` / `data-height` 设定；核心技能为 `/hyperframes`、`/hyperframes-cli`、`/hyperframes-registry`、`/media-use`、`/reverse-any-video`、`/style-sampling`，`/figma`、`/slideshow`、`/remotion-to-hyperframes`、`/agent-wrapped` 按需安装。
+- **备注**：官方编码 Agent 接入名单为 Claude Code / Codex / Cursor / Gemini CLI 等；口述中的"WorkBuddy"未出现在官方 README，实际以仓库文档为准。竖屏/横屏由合成里的 `data-width` / `data-height` 设定。
 
-## 四、待补充
+### 2. HyperFrames 内置/相关技能明细
+
+以下技能随 `heygen-com/hyperframes` 安装，路径在仓库 `skills/` 下；用途与触发场景对照如下。
+
+| 技能名 | 上游路径 / 链接 | 用途 |
+| --- | --- | --- |
+| **hyperframes**（核心） | `skills/hyperframes`：https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes | 合成结构、data 属性、子合成与确定性渲染契约（core 角色）；进入任何动画任务前先读。 |
+| **hyperframes-cli** | `skills/hyperframes-cli`：https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-cli | 用 HyperFrames CLI 组装、检查、预览、渲染合成，并以实际输出作为证据；对应 `lint / check / snapshot / preview / render`。 |
+| **media-use** | `skills/media-use`：https://github.com/heygen-com/hyperframes/tree/main/skills/media-use | 图片/视频/音频等素材的使用规范与版权边界，决定素材怎么引用、能不能用。 |
+| **hyperframes-animation** | 历史快照：https://github.com/heygen-com/hyperframes/blob/207c8a4daf6480d697f203784f1fd422727569e3/skills/hyperframes-animation/SKILL.md ；第三方镜像 https://github.com/eli-ovops/skill-hyperframes-animation | 动画知识包：原子动效规则、多阶段场景蓝图、场景转场与 7 种运行时适配器（GSAP 默认，另含 Lottie、Three.js、Anime.js、CSS keyframes、WAAPI、TypeGPU）。**备注**：当前 main 分支已无此独立目录，系历史 commit 快照；第三方镜像仅供参考，使用前先审。 |
+
+## 四、编程 Agent 工程与协作技能（Matt Pocock 集）
+
+上游 monorepo：https://github.com/mattpocock/skills （Apache-2.0，面向真实工程而非 vibe coding；技能小、可改造、可组合，适配任意模型）。
+
+**统一安装**（任选其一，每个 Agent 只装一次，避免技能重复两份）：
+
+```bash
+# Claude Code
+claude plugin install mattpocock-skills@claude-plugins-official
+
+# Codex
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+
+# 其他 Agent（cursor / opencode / windsurf / amp / pi 等；省略 -a 走选择器）
+npx skills@latest add mattpocock/skills -a <agent>
+```
+
+装好后，每个仓库首次使用其他工程技能前，先跑一次 `/setup-matt-pocock-skills`（配置 issue tracker、triage 标签、文档目录）。
+
+### 1. grill-me —— 反复访谈，把计划/设计问透
+
+- **上游路径**：`skills/productivity/grill-me`：https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me
+- **类型**：User-invoked（手动触发）。
+- **用途**：围绕一个计划、方案或设计持续追问，直到设计树的每个分支都被厘清；用于非代码场景的对齐，避免 Agent 做错方向。
+- **搭配**：底层复用 `grilling` 访谈原语；需要同时沉淀术语/决策时改用 `grill-with-docs`。
+
+### 2. grill-with-docs —— 拷问 + 领域建模 + 术语表/ADR
+
+- **上游路径**：`skills/engineering/grill-with-docs`：https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs
+- **类型**：User-invoked。
+- **用途**：在 grill-me 式访谈之外，同步建立项目领域模型，把难懂的决策写进 ADR，并更新 `GLOSSARY.md` 术语表；用来压 Agent 的啰嗦、统一命名、降低后续思考 Token。
+
+### 3. improve-codebase-architecture —— 扫描可加深模块，输出架构候选报告
+
+- **上游路径**：`skills/engineering/improve-codebase-architecture`：https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
+- **类型**：User-invoked。
+- **用途**： surveyed 代码库，找出"深模块"改造机会，生成可视化 HTML 报告，再就你选中的候选深入拷问。建议每隔几天跑一次；它只做调研候选，不会替你解开老代码的泥团。
+
+### 4. tdd —— 红-绿-重构的测试驱动循环
+
+- **上游路径**：`skills/engineering/tdd`：https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd
+- **类型**：Model-invoked（Agent 自动取用）。
+- **用途**：按红-绿-重构循环，一次一个纵向切片地写功能或修 bug；给出好/坏测试的判断指引，强化反馈回路。
+
+### 5. setup-matt-pocock-skills —— 工程技能初始化配置
+
+- **上游路径**：`skills/engineering/setup-matt-pocock-skills`：https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills
+- **类型**：User-invoked。
+- **用途**：在当前仓库配置整套工程技能——选择 issue tracker（GitHub / GitLab / 本地文件等）、约定 triage 标签、指定文档存放位置；跑一次即可。
+
+### 6. handoff —— 会话交接文档，供另一个 Agent 继续
+
+- **上游路径**：`skills/productivity/handoff`：https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff
+- **类型**：User-invoked。
+- **用途**：把当前会话压缩成一份交接文档（目标、状态、决策、验证、风险、下一步），让后续 Agent 不靠历史聊天记录也能接手。
+
+### 7. triage —— 按角色状态机流转 issue
+
+- **上游路径**：`skills/engineering/triage`：https://github.com/mattpocock/skills/tree/main/skills/engineering/triage
+- **类型**：User-invoked。
+- **用途**：用一套 triage 角色状态机把 issue 过一遍，配合 `/setup-matt-pocock-skills` 里配置的标签分类处理。
+
+## 五、浏览器自动化 / 技能发现 / 前端设计 / 社媒自动化
+
+### 1. agent-browser —— 给 AI Agent 逐命令驱动的浏览器自动化 CLI
+
+- **仓库**：https://github.com/vercel-labs/agent-browser （Apache-2.0，Rust）
+- **用途**：原生 Rust CLI，Agent 一条命令操作一次浏览器；`snapshot` 把页面读成带 `@e1` 这类 ref 的紧凑文本，Agent 按 ref 动作、回读页面校验结果，循环推进；命令之间浏览器保持打开。
+- **适用场景**：网页抓取、表单/点击流程、登录态会话、可挂 Browserbase / Browserless 等云浏览器；也提供 `agent-browser mcp` stdio MCP 服务。
+- **安装**：
+  ```bash
+  npm install -g agent-browser
+  agent-browser install            # 首次下载 Chrome for Testing
+  # 免安装：npx agent-browser open example.com
+  ```
+- **技能接入**：
+  ```bash
+  npx skills add vercel-labs/agent-browser
+  ```
+- **备注**：ref 只对快照当时的页面有效，导航/DOM 变化后需重新 snapshot；隐藏、禁用、出视口或被遮挡元素上的点击会直接失败，先关掉遮挡层再重试。
+
+### 2. find-skills —— 发现并安装开放生态里的 Agent 技能
+
+- **仓库**：https://github.com/su-ron/find-skills
+- **用途**：当用户问"怎么做 X / 有没有某类技能"时，先查 skills.sh 榜单看成熟技能，再用 CLI 检索；核验安装量、来源声誉、星标后给出推荐与安装命令。
+- **核心命令**：
+  ```bash
+  npx skills find [query]      # 按关键词检索技能
+  npx skills add <owner/repo@skill> -g -y   # 安装（-g 全局，-y 跳过确认）
+  npx skills check            # 检查更新
+  npx skills update           # 更新全部已装技能
+  ```
+- **质量判断口径**：优先 1K+ 安装量、官方来源（vercel-labs / anthropics / microsoft 等）；星标 <100 的来源保持怀疑；榜单与 CLI 都找不到时，再用通用能力直接完成，或 `npx skills init` 自建技能。
+- **备注**：此为第三方分发快照，核心对接 skills.sh 开放生态；安装他人技能前先审来源与权限。
+
+### 3. frontend-design —— Anthropic 官方前端设计技能
+
+- **仓库**：https://github.com/anthropics/skills （技能目录 `skills/frontend-design`：https://github.com/anthropics/skills/tree/main/skills/frontend-design ，Apache-2.0）
+- **用途**：把 AI 编程 Agent 变成专业前端设计，产出有辨识度、生产级的前端界面；覆盖设计语言、版式与可访问性等规范。
+- **适用场景**：Claude Code / Claude.ai / Claude API；落地页、产品界面、静态站点等前端设计与改稿。
+- **安装（Claude Code 插件）**：
+  ```bash
+  /plugin marketplace add anthropics/skills
+  /plugin install example-skills@anthropic-agent-skills
+  ```
+- **安装（skills CLI，指定单技能）**：
+  ```bash
+  npx skills add https://github.com/anthropics/skills --skill frontend-design
+  ```
+- **备注**：官方仓库同时含 docx / pdf / pptx / xlsx / canvas-design / mcp-builder 等技能；示例与教育用途，关键任务前先在自己环境验证。
+
+### 4. reddit-automation（reddit-skills）—— Reddit 浏览/发帖/互动自动化技能集
+
+- **仓库**：https://github.com/quantumbyte31/reddit-skills （MIT）
+- **用途**：在本机已登录的 Chrome 里以普通用户身份操作 Reddit，含五个子技能：`reddit-auth`（登录检查/会话）、`reddit-publish`（文字/链接/图片发帖）、`reddit-explore`（搜索、子版块、帖子与用户资料）、`reddit-interact`（评论/回复/赞/踩/收藏）、`reddit-content-ops`（子版块分析、趋势跟踪、互动运营）；支持自然语言复合指令链式执行。
+- **前置条件**：Python ≥ 3.11、`uv` 包管理器、Google Chrome。
+- **安装**：
+  ```bash
+  git clone https://github.com/quantumbyte31/reddit-skills.git
+  cd reddit-skills && uv sync
+  ```
+  再在 Chrome `chrome://extensions/` 开启开发者模式，加载本项目 `extension/` 目录，启用 Reddit Bridge 扩展。
+- **CLI 直调**：`python scripts/cli.py check-login / subreddit-feed / search / get-post-detail / submit-text / submit-link / submit-image / post-comment / upvote / downvote / save-post / user-profile`，JSON 输出可脚本化。
+- **合规备注**：虽走真实浏览器与账号，仍须控制操作频率、避免短时批量动作；激进自动化可能触发 Reddit 限流或账号限制，不用于刷量与垃圾营销。
+
+## 六、待补充
 
 > 后续发现新的 Skill，按上面条目格式追加：名称、仓库链接、用途、适用场景、安装/使用方式、备注。
 

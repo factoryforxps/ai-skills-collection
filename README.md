@@ -10,7 +10,7 @@
 - [二、省 Token / 精简代码](#二省-token--精简代码)
 - [三、AI 视频与动画生成（HyperFrames 家族）](#三ai-视频与动画生成hyperframes-家族)
 - [四、编程 Agent 工程与协作技能（Matt Pocock 集）](#四编程-agent-工程与协作技能matt-pocock-集)
-- [五、浏览器自动化 / 技能发现 / 前端设计 / 社媒自动化](#五浏览器自动化--技能发现--前端设计--社媒自动化)
+- [五、浏览器 / 桌面自动化 · 技能发现 · 前端设计 · 社媒自动化](#五浏览器--桌面自动化--技能发现--前端设计--社媒自动化)
 - [六、待补充](#六待补充)
 
 ## 一、自制可交付 Skill
@@ -163,7 +163,7 @@ npx skills@latest add mattpocock/skills -a <agent>
 - **类型**：User-invoked。
 - **用途**：用一套 triage 角色状态机把 issue 过一遍，配合 `/setup-matt-pocock-skills` 里配置的标签分类处理。
 
-## 五、浏览器自动化 / 技能发现 / 前端设计 / 社媒自动化
+## 五、浏览器 / 桌面自动化 · 技能发现 · 前端设计 · 社媒自动化
 
 ### 1. agent-browser —— 给 AI Agent 逐命令驱动的浏览器自动化 CLI
 
@@ -225,6 +225,26 @@ npx skills@latest add mattpocock/skills -a <agent>
   再在 Chrome `chrome://extensions/` 开启开发者模式，加载本项目 `extension/` 目录，启用 Reddit Bridge 扩展。
 - **CLI 直调**：`python scripts/cli.py check-login / subreddit-feed / search / get-post-detail / submit-text / submit-link / submit-image / post-comment / upvote / downvote / save-post / user-profile`，JSON 输出可脚本化。
 - **合规备注**：虽走真实浏览器与账号，仍须控制操作频率、避免短时批量动作；激进自动化可能触发 Reddit 限流或账号限制，不用于刷量与垃圾营销。
+
+### 5. Freefall —— 开源语音 + 屏幕桌面操控智能体，OpenAI Skydive 的 MIT 平替
+
+- **仓库**：https://github.com/walidboulanouar/freefall （MIT，v0.3.0，2026-12-17）
+- **官网**：https://freefall.sh
+- **定位**：开源 voice + screen agent，按住快捷键说话，读取屏幕并执行操作；双模型架构——快速 decision model 做是非/风险判断，planner model 逐行写命令。桌面端主打 macOS 14+ Apple 芯片，Windows / Linux 为 preview。
+- **模型自由（BYOM）**：OpenAI、Anthropic（Claude）、Gemini、OpenRouter、DeepSeek、Ollama、LM Studio、vLLM 及任意 OpenAI 兼容服务；也可经 Codex CLI 直接用已登录的 ChatGPT 套餐；本地模型可离线跑，不绑死单一厂商。
+- **四种运行模式**：Dry-run（只预演、不点击）、Background（默认，在目标应用内操作且不移动指针）、Drive（真实鼠标键盘，需在设置里单独授权）、Guide（只讲解/标注/画箭头，从不执行）。
+- **安全与隐私**：发送消息/邮件、删除、付款、输密码等不可逆操作前弹窗确认；1 秒内连按 Esc 两次急刹，按住的按键/鼠标松开；触碰鼠标键盘可暂停/接管；密码字段不读取、不发送；无遥测，时序日志留在本机；MCP 仅绑 127.0.0.1 并需 bearer token。
+- **MCP 接入**：`freefall mcp`（stdio），供 Claude Code / Codex / Cursor 等调用：观察屏幕、发起任务、下发命令、询问判断、停止任务、切换模式。
+- **安装**：
+  ```bash
+  # 一行脚本（先校验 SHA-256，不要 sudo）
+  curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh
+  # 或源码：需 Python 3.11+ / uv
+  git clone https://github.com/walidboulanouar/freefall && cd freefall && make app
+  ```
+  也可在 Releases 下载 macOS DMG；应用未做 Apple 开发者签名，首次打开需在"隐私与安全性"里点允许。
+- **与 Skydive 对照（官方 README 口径，2026-12）**：Freefall = MIT 开源 / 任意模型 / macOS + Win + Linux(preview) / 免费（仅付自己接入模型的用量）；Skydive = 闭源 / 仅 OpenAI 模型 / macOS / 含在 ChatGPT Pro，$100/月起（Free / Go / Plus 档不含）。
+- **备注**：开源的是"手和眼睛"（屏幕/语音采集与执行器），速度和效果取决于接入的"大脑"模型；挂小本地模型不如官方丝滑，接强 API 日常多数任务够用。Windows / Linux 仍是 preview，真机测试不足；Intel Mac 不支持。
 
 ## 六、待补充
 

@@ -11,7 +11,8 @@
 - [三、AI 视频与动画生成（HyperFrames 家族）](#三ai-视频与动画生成hyperframes-家族)
 - [四、编程 Agent 工程与协作技能（Matt Pocock 集）](#四编程-agent-工程与协作技能matt-pocock-集)
 - [五、浏览器 / 桌面自动化 · 技能发现 · 前端设计 · 社媒自动化](#五浏览器--桌面自动化--技能发现--前端设计--社媒自动化)
-- [六、待补充](#六待补充)
+- [六、DeepSeek Harness（DSH）插件](#六deepseek-harnessdsh-插件)
+- [七、待补充](#七待补充)
 
 ## 一、自制可交付 Skill
 
@@ -246,7 +247,81 @@ npx skills@latest add mattpocock/skills -a <agent>
 - **与 Skydive 对照（官方 README 口径，2026-12）**：Freefall = MIT 开源 / 任意模型 / macOS + Win + Linux(preview) / 免费（仅付自己接入模型的用量）；Skydive = 闭源 / 仅 OpenAI 模型 / macOS / 含在 ChatGPT Pro，$100/月起（Free / Go / Plus 档不含）。
 - **备注**：开源的是"手和眼睛"（屏幕/语音采集与执行器），速度和效果取决于接入的"大脑"模型；挂小本地模型不如官方丝滑，接强 API 日常多数任务够用。Windows / Linux 仍是 preview，真机测试不足；Intel Mac 不支持。
 
-## 六、待补充
+## 六、DeepSeek Harness（DSH）插件
+
+> DSH = DeepSeek Harness 生态（https://github.com/deepseek-ai/deepseek-harness ，"Everything is a Plugin"）。下列 1–4 为 DSH 宿主专属插件，调 DSH 内部组件/会话接口，不能装进豆包或其他 harness；5–6 为跨平台设计，但接入非 DSH 宿主仍需对应适配。
+
+### 1. dsh-market（DSH Market）—— DSH 内置可视化插件市场
+
+- **仓库**：https://github.com/dsh-market/dsh-market （MIT，TypeScript；npm 包名 `dshmarket`）
+- **用途**：浏览 12,000+ 社区插件，一键安装/更新、主题一键切换、收藏分组、备份恢复（文件 / WebDAV / 私有 Gist）、AI 搜索与按已装插件推荐；装前静态扫描文件访问、网络、命令权限，构建脚本默认不跑。
+- **安装**：
+  - 应用内（桌面 / `dsh web`）：Plugins → Add plugin，搜 `dshmarket`（一词、无连字符），Install 后 Enable。
+  - CLI：`dsh plugin --profile web add dshmarket`
+  - GitHub 源：`add github:dsh-market/dsh-market`（或用 Release 预构建 tgz）
+- **备注**：需 dsh web 0.1.0-rc.6+；DSH 宿主专属。Desktop 版插件由桌面应用自己管理，CLI 装到 `profiles/web` 不会出现在桌面端，桌面端请走应用内插件管理器。
+
+### 2. dsh-our-free-model（OFM）—— 本地网关接免费模型 / 多账号渠道
+
+- **仓库**：https://github.com/Ebony-Vinyl/dsh-our-free-model （MIT，JavaScript，beta；npm scope 包 `@ebony-vinyl/dsh-our-free-model`）
+- **用途**：本机网关统一接免费车道（OpenCode 免密网关、Kilo 免费池）、11 个账号渠道、76 家聚合提供商 / 自有 Key；对外提供 OpenAI Chat Completions、Responses、Anthropic Messages 三协议；含 Token 用量看板、路由降级链（`combo:<name>`）、省 Token 压缩。
+- **安装**：
+  ```bash
+  dsh plugin --profile web add @ebony-vinyl/dsh-our-free-model
+  ```
+  或在 Discover → 插件索引添加 Git 源 `git+https://github.com/Ebony-Vinyl/dsh-our-free-model.git?path=market%2Findex.json` 后搜 Our Free Model。Node 要求 `^22.19.0 || >=24.0.0`。
+- **边界与安全**：npm 裸名 `dsh-our-free-model` 是第三方改动打包（`index.js`/`client.js` 被改、多出 `src/channel-visibility.js`），拿不到签名清单校验与应用内升级，**勿装**，只装 scope 包。免费额度由上游单方面提供，可能限流、收费或下线；Kilo 免费池 prompt 可能被上游记录，请勿发送密码、Key、个人身份信息或商业机密；生产/敏感场景用自己的付费 API。DSH 宿主专属。
+
+### 3. DSH-better-sidebar（Better Sidebar）—— 侧边栏 + 底部工作台
+
+- **仓库**：https://github.com/omdsh-dev/DSH-better-sidebar （MIT，TypeScript；npm 包 `dsh-better-sidebar`）
+- **用途**：开箱即用的 DSH 开发工作台：文件树与可编辑预览、Git 与只读提交图、Clues Hub（本地/飞书/GitHub 多源线索）、增强时间线、侧边聊天、多级子 Agent 任务拓扑、底部多标签终端；每个标签页可一键回退官方标签页。
+- **安装**：
+  ```bash
+  dsh plugin --profile web add dsh-better-sidebar@latest
+  ```
+  装完硬刷新浏览器（Cmd/Ctrl+Shift+R）。
+- **边界**：**插件版本必须匹配 DSH 宿主版本行**——v0.35.1 要求 DSH `0.3.0-rc.1+`；DSH `0.2.3-alpha.4+` 钉 `0.34.0-alpha.4`，`0.2.2-rc.3+` 钉 `0.33.0`，更早宿主按 README 兼容矩阵钉精确版本，不要用 `latest`（0.x semver caret 不跨 minor）。DSH 专属 UI 层，不可移植到其他 harness。
+
+### 4. dsh-context —— 上下文洞察 + Token / 成本估算（DSH 官方实名推荐）
+
+- **仓库**：https://github.com/bowenliang123/dsh-context （Apache-2.0，TypeScript；npm 包 `dsh-context`）
+- **用途**：跨会话上下文生命周期管理——上下文洞察页（7 天 Token/成本 KPI 图表、活动热力图、组成环形图、可跳转会话卡片）、Context 标签页（统计/组成/时间线/事件/文件活动/命令执行）、Fleet 多 Agent 家族页、`/context` 斜杠命令；Token 按系统提示词/工具定义/用户消息/推理/回答等拆分，成本按 models.dev 价格估算。
+- **安装**：
+  ```bash
+  dsh plugin --profile web add dsh-context
+  # 更新：
+  dsh plugin --profile web update dsh-context@latest
+  ```
+  也可在应用内 Add plugin 搜 `dsh-context`。
+- **备注**：官方定位是**上下文洞察 + 成本/Token 估算**，不是单纯"花费统计"。兼容 DSH `0.2.0-rc.2+`；DSH 宿主专属。
+
+### 5. MemSearch —— 跨 Agent 持久语义记忆（跨平台，非 DSH 专属）
+
+- **仓库**：https://github.com/zilliztech/memsearch （MIT，Python）
+- **用途**：跨 Agent 持久记忆：Markdown 为真相源（可读、可编辑、可版本控制），Milvus 为可重建影子索引；三层渐进检索（dense 向量 + BM25 稀疏 + RRF 重排），SHA-256 去重、文件监听实时索引；自动捕获每轮对话、自然语言回忆，并可把重复工作流沉淀为可复用技能。支持 Claude Code / Codex / Antigravity / DSH / OpenClaw / OpenCode / Pi / WorkBuddy。
+- **DSH 安装**：
+  ```bash
+  uv tool install "memsearch[onnx]"
+  dsh plugin --profile web add @zilliz/memsearch-dsh
+  ```
+- **备注**：跨平台设计，但本体是 CLI / Python API，**无官方 MCP server**；要接入豆包这类非 DSH 宿主，需先自包一层 MCP 再挂自定义连接器。默认 ONNX 本地嵌入模型约 558MB（首次从 HuggingFace 下载），可换 OpenAI / Ollama 等嵌入源；Milvus 默认 Lite 单文件，可换 Zilliz Cloud 或自建 Milvus。
+
+### 6. ModLens —— 给纯文本模型外挂视觉（跨平台，非 DSH 专属）
+
+- **仓库**：https://github.com/liustack/modlens （MIT，TypeScript；npm 包 `@liustack/modlens`）
+- **用途**：给纯文本模型（DeepSeek、GLM 等）补视觉能力：粘贴图片后返回结构化 JSON 证据（完整转录、阅读顺序版面、实体与关系列表）。6 个内置视觉提供商（`gemini-api` / `openai` / `anthropic` / `antigravity-cli` / `claude-cli` / `kimi-cli`）+ 4 个可复用本地 CLI，组成失败转移链；密钥可逗号分隔轮换。
+- **DSH 安装**：
+  ```bash
+  npx -y @deepseek-ai/dsh plugin --profile web add @liustack/modlens@3.28.1
+  ```
+  其他 harness（Claude Code / Codex / Pi / OpenCode 等）：
+  ```bash
+  npx -y skills add liustack/modlens --skill modlens --global
+  ```
+- **备注**：跨 harness，但豆包等原生多模态模型可直接看图，一般不需要此视觉桥；视觉上游额度与条款由对应提供商负责，ModLens 不托管模型输出。
+
+## 七、待补充
 
 > 后续发现新的 Skill，按上面条目格式追加：名称、仓库链接、用途、适用场景、安装/使用方式、备注。
 

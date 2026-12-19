@@ -4,6 +4,9 @@
 > 形式：目录式收藏，不复制源码；需要时按链接取用。
 > 维护人：Mike Liu（@factoryforxps）
 
+> ⭐ **自制主打：[seo-geo-social-Ai-manager](https://github.com/factoryforxps/seo-geo-social-Ai-manager)** — 海外社媒矩阵 + 站外 SEO + GEO 实体一致性：40 个平台清单 · 统一 NAP · `sameAs` 补丁 · 离线 HTML 工作台。
+> 一键安装：`npx skills add factoryforxps/seo-geo-social-Ai-manager` · 免费开源自用（CC BY-NC 4.0）· [skills.sh 收录页](https://skills.sh/factoryforxps/seo-geo-social-Ai-manager)
+
 ## 目录分类
 
 - [一、自制可交付 Skill](#一自制可交付-skill)
@@ -16,12 +19,13 @@
 
 ## 一、自制可交付 Skill
 
-### 1. seo-geo-social-Ai-manager —— 海外社媒 GEO SEO AI 管理：AI 驱动浏览器做社媒矩阵 + SEO 外链 + GEO 实体闭环（源码可见引流版）
+### 1. seo-geo-social-Ai-manager —— 海外社媒矩阵 + SEO 外链 + GEO 实体闭环（AI 驱动 Ego Lite 浏览器 · 带离线工作台）
 
-- **公开仓库**：https://github.com/factoryforxps/seo-geo-social-Ai-manager
-- **本地目录**：`seo-geo-social-Ai-manager/`
-- **定位**：源码可见（source-available）引流版——规则骨架 + 1 个完整示例 + 中英双语文档；禁止商用转售/二次打包/再分发，用于攒 Star、被搜到、导流。
+- **仓库 / 下载**：https://github.com/factoryforxps/seo-geo-social-Ai-manager （Release v1.2.0 附 zip，zip 顶层就是 `SKILL.md`）
+- **安装（skills.sh）**：`npx skills add factoryforxps/seo-geo-social-Ai-manager` · [skills.sh 收录页](https://skills.sh/factoryforxps/seo-geo-social-Ai-manager)
+- **定位**：免费开源自用（CC BY-NC 4.0，商用转售需授权）的完整可交付 Skill——`SKILL.md` 规则 + 零依赖 Python 工具脚本（`scripts/`）+ 40 平台清单 + 离线 HTML 工作台；人在环，不自动注册、不绕过验证码。
 - **用途**：自备三样东西——① Gmail 账号、② Ego Lite 浏览器、③ 目标客户品牌/公司网站信息；AI 按 40 平台清单做发现与资格评估、分批注册/完善海外社媒与外链 profile，统一 NAP，生成 `sameAs` 补丁建议，沉淀实体闭环，并产出状态追踪表与后续待办清单，提醒客户补齐剩余 GEO/SEO 注册。
+- **离线工作台**：`python scripts/build_dashboard.py <项目目录>` 生成单文件 `dashboard.html`，双击打开即可看 40 平台进度、待办与 `sameAs` 预览（离线、无 CDN、无外链）。
 - **前置条件**：Ego Lite 可被调用；Gmail 账号已就绪；品牌法定名/品牌名/官网/展示邮箱/WhatsApp/关键词/简介/头像齐备，缺项留空不编造。
 - **能力模块**：SEO 外链注册、GEO 实体一致性（NAP + sameAs）、海外社媒矩阵互链、资格评估与人工接管。
 - **合规边界**：遵守平台条款，不批量垃圾注册、不刷量；不绕过验证码/验证；社区平台先价值输出再留链；密码/验证码/OTP/Cookie 与私密数据不进共享文件；发布前人工复核。

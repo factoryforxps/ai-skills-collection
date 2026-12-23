@@ -15,7 +15,8 @@
 - [四、编程 Agent 工程与协作技能（Matt Pocock 集）](#四编程-agent-工程与协作技能matt-pocock-集)
 - [五、浏览器 / 桌面自动化 · 技能发现 · 前端设计 · 社媒自动化](#五浏览器--桌面自动化--技能发现--前端设计--社媒自动化)
 - [六、DeepSeek Harness（DSH）插件](#六deepseek-harnessdsh-插件)
-- [七、待补充](#七待补充)
+- [七、独立站 SEO / GEO 技能（5 件套）](#七独立站-seo--geo-技能5-件套)
+- [八、待补充](#八待补充)
 
 ## 一、自制可交付 Skill
 
@@ -36,7 +37,7 @@
 ### 1. Ponytail —— 让 AI 写最少代码，省输出 Token
 
 - **仓库**：https://github.com/DietrichGebert/ponytail
-- **用途**：一套规则/插件，让 AI 编程 Agent 像"最懒的资深程序员"——只写能跑通的最少代码，不炫技、不过度设计、不堆多余解释，从而压代码量、降 Token 消耗。官方方向数据：代码量约降 53%、速度快 41%、成本降 26%（非保证值，因项目而异）。
+- **用途**：一套规则/插件，让 AI 编程 Agent 像“最懒的资深程序员”——只写能跑通的最少代码，不炫技、不过度设计、不堆多余解释，从而压代码量、降 Token 消耗。官方方向数据：代码量约降 53%、速度快 41%、成本降 26%（非保证值，因项目而异）。
 - **适用场景**：Codex / Claude Code / Copilot / Cursor / Gemini / OpenCode 等编程 Agent；回答和代码偏长、爱写冗余实现时使用。
 - **工作原理**：Agent 向上尝试方案，在第一个能站住的层级就停手交付；校验和安全逻辑不砍，只压废话和冗余实现。
 - **安装（Codex CLI）**：
@@ -58,8 +59,8 @@
 - **适用场景**：新项目或现有项目根目录，作为 Agent 的基础行为规范；和 Ponytail 搭配：先靠准则少犯蠢，再靠 Ponytail 压长度。
 - **4 条原则**：
   1. **先想再写（Think Before Coding）**：不假设、不藏困惑；不确定就问，有多种解读先摆出来，有更简方案就说。
-  2. **简洁优先（Simplicity First）**：用最小代码解决问题；不加没要求的功能、单次使用的抽象、没要的"灵活性"；200 行能压成 50 行就重写。
-  3. **外科手术式改动（Surgical Changes）**：只动该动的地方；不顺手"优化"相邻代码/注释/格式，不重构没坏的东西，匹配现有风格；自己改动产生的孤儿引用才清理。
+  2. **简洁优先（Simplicity First）**：用最小代码解决问题；不加没要求的功能、单次使用的抽象、没要的“灵活性”；200 行能压成 50 行就重写。
+  3. **外科手术式改动（Surgical Changes）**：只动该动的地方；不顺手“优化”相邻代码/注释/格式，不重构没坏的东西，匹配现有风格；自己改动产生的孤儿引用才清理。
   4. **目标驱动（Goal-Driven Execution）**：给成功标准而不是一步步命令；把任务转成可验证目标（写测试复现问题、跑到通过为止），多步任务先说清计划和验证方式。
 - **安装 / 使用**：下载规则文件放到项目根目录（Codex 可命名为 AGENTS.md，标题相应改动）；已有 CLAUDE.md 则追加，不要覆盖原有规则。
   ```bash
@@ -92,7 +93,7 @@
 - **环境要求**：Node.js 22.19+、FFmpeg；本地渲染需 FFmpeg，也可 `npx hyperframes cloud render` 或部署 AWS Lambda 做分布式渲染。
 - **协议与额度**：Apache-2.0，无按次渲染费或商用门槛；Studio 免费档新账号送 20,000 credits，Pro（$25/月）提供更高阶视频/图片/语音/音乐模型与每月 25,000 credits。
 - **配套仓库**：社区技能 https://github.com/heygen-com/hyperframes-community-skills （社区维护，使用前先审）。
-- **备注**：官方编码 Agent 接入名单为 Claude Code / Codex / Cursor / Gemini CLI 等；口述中的"WorkBuddy"未出现在官方 README，实际以仓库文档为准。竖屏/横屏由合成里的 `data-width` / `data-height` 设定。
+- **备注**：官方编码 Agent 接入名单为 Claude Code / Codex / Cursor / Gemini CLI 等；口述中的“WorkBuddy”未出现在官方 README，实际以仓库文档为准。竖屏/横屏由合成里的 `data-width` / `data-height` 设定。
 
 ### 2. HyperFrames 内置/相关技能明细
 
@@ -142,7 +143,7 @@ npx skills@latest add mattpocock/skills -a <agent>
 
 - **上游路径**：`skills/engineering/improve-codebase-architecture`：https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
 - **类型**：User-invoked。
-- **用途**： surveyed 代码库，找出"深模块"改造机会，生成可视化 HTML 报告，再就你选中的候选深入拷问。建议每隔几天跑一次；它只做调研候选，不会替你解开老代码的泥团。
+- **用途**： surveyed 代码库，找出“深模块”改造机会，生成可视化 HTML 报告，再就你选中的候选深入拷问。建议每隔几天跑一次；它只做调研候选，不会替你解开老代码的泥团。
 
 ### 4. tdd —— 红-绿-重构的测试驱动循环
 
@@ -190,7 +191,7 @@ npx skills@latest add mattpocock/skills -a <agent>
 ### 2. find-skills —— 发现并安装开放生态里的 Agent 技能
 
 - **仓库**：https://github.com/su-ron/find-skills
-- **用途**：当用户问"怎么做 X / 有没有某类技能"时，先查 skills.sh 榜单看成熟技能，再用 CLI 检索；核验安装量、来源声誉、星标后给出推荐与安装命令。
+- **用途**：当用户问“怎么做 X / 有没有某类技能”时，先查 skills.sh 榜单看成熟技能，再用 CLI 检索；核验安装量、来源声誉、星标后给出推荐与安装命令。
 - **核心命令**：
   ```bash
   npx skills find [query]      # 按关键词检索技能
@@ -247,13 +248,13 @@ npx skills@latest add mattpocock/skills -a <agent>
   # 或源码：需 Python 3.11+ / uv
   git clone https://github.com/walidboulanouar/freefall && cd freefall && make app
   ```
-  也可在 Releases 下载 macOS DMG；应用未做 Apple 开发者签名，首次打开需在"隐私与安全性"里点允许。
+  也可在 Releases 下载 macOS DMG；应用未做 Apple 开发者签名，首次打开需在“隐私与安全性”里点允许。
 - **与 Skydive 对照（官方 README 口径，2026-12）**：Freefall = MIT 开源 / 任意模型 / macOS + Win + Linux(preview) / 免费（仅付自己接入模型的用量）；Skydive = 闭源 / 仅 OpenAI 模型 / macOS / 含在 ChatGPT Pro，$100/月起（Free / Go / Plus 档不含）。
-- **备注**：开源的是"手和眼睛"（屏幕/语音采集与执行器），速度和效果取决于接入的"大脑"模型；挂小本地模型不如官方丝滑，接强 API 日常多数任务够用。Windows / Linux 仍是 preview，真机测试不足；Intel Mac 不支持。
+- **备注**：开源的是“手和眼睛”（屏幕/语音采集与执行器），速度和效果取决于接入的“大脑”模型；挂小本地模型不如官方丝滑，接强 API 日常多数任务够用。Windows / Linux 仍是 preview，真机测试不足；Intel Mac 不支持。
 
 ## 六、DeepSeek Harness（DSH）插件
 
-> DSH = DeepSeek Harness 生态（https://github.com/deepseek-ai/deepseek-harness ，"Everything is a Plugin"）。下列 1–4 为 DSH 宿主专属插件，调 DSH 内部组件/会话接口，不能装进豆包或其他 harness；5–6 为跨平台设计，但接入非 DSH 宿主仍需对应适配。
+> DSH = DeepSeek Harness 生态（https://github.com/deepseek-ai/deepseek-harness ，“Everything is a Plugin”）。下列 1–4 为 DSH 宿主专属插件，调 DSH 内部组件/会话接口，不能装进豆包或其他 harness；5–6 为跨平台设计，但接入非 DSH 宿主仍需对应适配。
 
 ### 1. dsh-market（DSH Market）—— DSH 内置可视化插件市场
 
@@ -298,7 +299,7 @@ npx skills@latest add mattpocock/skills -a <agent>
   dsh plugin --profile web update dsh-context@latest
   ```
   也可在应用内 Add plugin 搜 `dsh-context`。
-- **备注**：官方定位是**上下文洞察 + 成本/Token 估算**，不是单纯"花费统计"。兼容 DSH `0.2.0-rc.2+`；DSH 宿主专属。
+- **备注**：官方定位是**上下文洞察 + 成本/Token 估算**，不是单纯“花费统计”。兼容 DSH `0.2.0-rc.2+`；DSH 宿主专属。
 
 ### 5. MemSearch —— 跨 Agent 持久语义记忆（跨平台，非 DSH 专属）
 
@@ -325,7 +326,33 @@ npx skills@latest add mattpocock/skills -a <agent>
   ```
 - **备注**：跨 harness，但豆包等原生多模态模型可直接看图，一般不需要此视觉桥；视觉上游额度与条款由对应提供商负责，ModLens 不托管模型输出。
 
-## 七、待补充
+## 七、独立站 SEO / GEO 技能（5 件套）
+
+> 2026-12-23 核实并实装：5 条上游全部为真实仓库，已全部装到本机 `~/.agents/skills/`（共 131 个 skill）。**完整条目录（含实测星标、子技能清单、避坑提示）见 [07-独立站SEO-GEO技能.md](./07-独立站SEO-GEO技能.md)。**
+
+| 技能 | 真实仓库 | 星标（实测） | 一句话定位 |
+| --- | --- | --- | --- |
+| marketing-skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 67,964 | 营销全科：网站体检 + CRO + 文案 + 分析，装完 40+ 子技能 |
+| Agentic SEO Skill | [Bhanunamikaze/Agentic-SEO-Skill](https://github.com/Bhanunamikaze/Agentic-SEO-Skill) | 1,189 | 只诊断不动手：88 个证据脚本先跑数据再下结论，不写内容不挖词 |
+| claude-seo | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 36,674 | 只装一个就选它：30 子技能 + 20 子 agent 的 SEO 全能 |
+| claude-blog | [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog) | 3,195 | 写 SEO 博客 + 独立评审 100 分制打分，不满分不放行 |
+| GEO SEO Claude | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | 12,453 | 专打 AI 引用率：citability 打分 + AI 爬虫 + 品牌权威 |
+
+**一键安装**：
+
+```bash
+npx skills add coreyhaines31/marketingskills -g -y
+npx skills add Bhanunamikaze/Agentic-SEO-Skill -g -y
+npx skills add AgriciDaniel/claude-seo -g -y
+npx skills add AgriciDaniel/claude-blog -g -y
+npx skills add zubair-trabzada/geo-seo-claude -g -y
+```
+
+**选型**：只想装一个选 claude-seo；流量暴跌查因选 Agentic SEO Skill；每周铺内容选 claude-blog；要被 AI 引用选 GEO SEO Claude；要连 CRO/文案/邮件一起做选 marketing-skills。
+
+**口播纠偏**：marketing-skills 的“装过超 20 万”无法核实（skills.sh 未公开单仓库安装量），别写进物料；claude-seo 实际 3.6 万星，不是 2.5 万；claude-blog 只有 3.2k 星，但是唯一带“自评分关卡”的那个。
+
+## 八、待补充
 
 > 后续发现新的 Skill，按上面条目格式追加：名称、仓库链接、用途、适用场景、安装/使用方式、备注。
 

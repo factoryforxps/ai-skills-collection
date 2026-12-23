@@ -4,6 +4,8 @@
 > 形式：目录式收藏，不复制源码；需要时按链接取用。
 > 维护人：Mike Liu（@factoryforxps）
 
+> 仓库结构：`README.md` 是唯一目录入口，8 大分类的全部条目内嵌其中；`SKILL-上架变现分析.md` 是专题分析（不是技能条目）。本库不存源码，每个技能只指回上游。
+
 > ⭐ **自制主打：[seo-geo-social-Ai-manager](https://github.com/factoryforxps/seo-geo-social-Ai-manager)** — 海外社媒矩阵 + 站外 SEO + GEO 实体一致性：40 个平台清单 · 统一 NAP · `sameAs` 补丁 · 离线 HTML 工作台。
 > 一键安装：`npx skills add factoryforxps/seo-geo-social-Ai-manager` · 免费开源自用（CC BY-NC 4.0）· [skills.sh 收录页](https://skills.sh/factoryforxps/seo-geo-social-Ai-manager)
 
@@ -328,29 +330,55 @@ npx skills@latest add mattpocock/skills -a <agent>
 
 ## 七、独立站 SEO / GEO 技能（5 件套）
 
-> 2026-12-23 核实并实装：5 条上游全部为真实仓库，已全部装到本机 `~/.agents/skills/`（共 131 个 skill）。**完整条目录（含实测星标、子技能清单、避坑提示）见 [07-独立站SEO-GEO技能.md](./07-独立站SEO-GEO技能.md)。**
+> 2026-12-23 核实并实装：5 条上游全为真实仓库，已全部装到本机 `~/.agents/skills/`（共 131 个 skill），并用它们对 www.saitebrake.com 跑完一轮体检（74/100）。星标为当日实测值。
 
-| 技能 | 真实仓库 | 星标（实测） | 一句话定位 |
-| --- | --- | --- | --- |
-| marketing-skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 67,964 | 营销全科：网站体检 + CRO + 文案 + 分析，装完 40+ 子技能 |
-| Agentic SEO Skill | [Bhanunamikaze/Agentic-SEO-Skill](https://github.com/Bhanunamikaze/Agentic-SEO-Skill) | 1,189 | 只诊断不动手：88 个证据脚本先跑数据再下结论，不写内容不挖词 |
-| claude-seo | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 36,674 | 只装一个就选它：30 子技能 + 20 子 agent 的 SEO 全能 |
-| claude-blog | [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog) | 3,195 | 写 SEO 博客 + 独立评审 100 分制打分，不满分不放行 |
-| GEO SEO Claude | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | 12,453 | 专打 AI 引用率：citability 打分 + AI 爬虫 + 品牌权威 |
+### 1. marketing-skills —— 营销全科：SEO + CRO + 文案 + 分析（67,964 ★）
 
-**一键安装**：
+- **仓库**：https://github.com/coreyhaines31/marketingskills
+- **实测数据**：67,964 ★ / 10,184 fork / 2026-01-15 创建 / JavaScript
+- **定位**：按 Agent Skills 规范分发的营销技能集，CRO、文案、SEO、分析、growth engineering 全覆盖，宣称适配 50+ agent 宿主。
+- **装完多出**：`ai-seo`、`seo-audit`、`cro`、`copywriting`、`content-strategy`、`analytics`、`emails`、`ads`、`aso`、`ab-testing`、`competitors`、`cold-email`、`directory-submissions` 等 40+ 个。
+- **用途**：网站体检（排名卡页、流量下跌、加载慢、Google 不收录）+ 转化率 + 文案。
+- **安装**：`npx skills add coreyhaines31/marketingskills -g -y`
+- **备注**：口播里的“装过超 20 万”无法核实（skills.sh 不公开单仓库安装量），别写进物料；“6 万多星”成立。
 
-```bash
-npx skills add coreyhaines31/marketingskills -g -y
-npx skills add Bhanunamikaze/Agentic-SEO-Skill -g -y
-npx skills add AgriciDaniel/claude-seo -g -y
-npx skills add AgriciDaniel/claude-blog -g -y
-npx skills add zubair-trabzada/geo-seo-claude -g -y
-```
+### 2. Agentic SEO Skill —— 只诊断不动手：先跑脚本取证再下结论（1,189 ★）
 
-**选型**：只想装一个选 claude-seo；流量暴跌查因选 Agentic SEO Skill；每周铺内容选 claude-blog；要被 AI 引用选 GEO SEO Claude；要连 CRO/文案/邮件一起做选 marketing-skills。
+- **仓库**：https://github.com/Bhanunamikaze/Agentic-SEO-Skill
+- **实测数据**：1,189 ★ / 172 fork / 2026-03-02 创建 / Python
+- **定位**：LLM-first 的 SEO 分析技能——16 个专项子技能、10 个专家 agent、88 个 utility 脚本当“证据采集器”。
+- **用途**：先用脚本把站点真实数据跑出来再诊断；适合新站上线前排查、流量暴跌查因。**只管诊断，不写内容、不挖词。**
+- **安装**：`npx skills add Bhanunamikaze/Agentic-SEO-Skill -g -y`（装成单个 `seo` 技能）
+- **备注**：5 个里星标最少但工程化最高，需 Python 环境；易与 addyosmani/agentic-seo（365 ★）、conversion-agency/agentic-seo-skills（61 ★）混淆，认准 Bhanunamikaze。
 
-**口播纠偏**：marketing-skills 的“装过超 20 万”无法核实（skills.sh 未公开单仓库安装量），别写进物料；claude-seo 实际 3.6 万星，不是 2.5 万；claude-blog 只有 3.2k 星，但是唯一带“自评分关卡”的那个。
+### 3. claude-seo —— 只装一个就选它：SEO 全能（36,674 ★）
+
+- **仓库**：https://github.com/AgriciDaniel/claude-seo
+- **实测数据**：36,674 ★ / 4,797 fork / 2026-02-07 创建 / Python
+- **定位**：30 个子技能 + 20 个子 agent，覆盖技术 SEO、E-E-A-T、schema、GEO/AEO、agent readiness（Lighthouse Agentic Browsing、WebMCP、llms.txt）、外链、本地 SEO、电商、国际 SEO、Google APIs，输出 PDF/HTML/Excel 报告；8 个可选扩展接实时 SEO 数据。
+- **装完多出**：`seo-technical`、`seo-schema`、`seo-sitemap`、`seo-geo`、`seo-local`、`seo-programmatic`、`seo-shopify`、`seo-sxo`、`seo-publish` 等 30 个。
+- **安装**：`npx skills add AgriciDaniel/claude-seo -g -y`
+- **备注**：口播说“2.5 万多星”偏低，实际 3.6 万+。
+
+### 4. claude-blog —— 写 SEO 博客 + 独立评审打分，不满分不放行（3,195 ★）
+
+- **仓库**：https://github.com/AgriciDaniel/claude-blog
+- **实测数据**：3,195 ★ / 545 fork / Python；开发主仓 `AI-Marketing-Hub/claude-blog`，公开版在此发
+- **定位**：32 技能、30 个 `/blog` 命令、5 个 agent；先检索当前来源，写 answer-first 文章，独立 reviewer 100 分制打分，过 5 道交付关卡才发。
+- **装完多出**：`blog-write`、`blog-seo-check`、`blog-geo`、`blog-schema`、`blog-outline`、`blog-brief`、`blog-rewrite`、`blog-audit`、`blog-localize` 等 32 个。
+- **安装**：`npx skills add AgriciDaniel/claude-blog -g -y`
+- **备注**：星标只有 3.2k，不是大热门，但“写完自评分、不满分继续改”这个机制独有。
+
+### 5. GEO SEO Claude —— 专打 AI 引用率：可引用性 / AI 爬虫 / 品牌权威（12,453 ★）
+
+- **仓库**：https://github.com/zubair-trabzada/geo-seo-claude
+- **实测数据**：12,453 ★ / 1,838 fork / 2026-02-18 创建 / Python
+- **定位**：GEO-first 的 SEO 技能——citability 打分、AI 爬虫分析、品牌权威、schema 标记、按平台差异化优化，输出 PDF 报告。
+- **装完多出**：`geo-audit`、`geo-citability`、`geo-schema`、`geo-technical`、`geo-report`、`geo-report-pdf`、`geo-brand-mentions`、`geo-proposal`、`geo-prospect` 等 20+ 个。
+- **安装**：`npx skills add zubair-trabzada/geo-seo-claude -g -y`
+- **备注**：citability 口径来自 Princeton / Georgia Tech / IIT Delhi 2024 研究——134–167 词、自包含、事实密集、首句直答的段落最容易被 AI 抽走引用。
+
+**怎么选**：只装一个 → claude-seo；流量暴跌查因 → Agentic SEO Skill；每周铺内容 → claude-blog；要被 AI 引用 → GEO SEO Claude；连 CRO/文案/邮件一起做 → marketing-skills。
 
 ## 八、待补充
 
